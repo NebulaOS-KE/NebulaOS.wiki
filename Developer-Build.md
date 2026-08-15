@@ -1,7 +1,7 @@
 # Developer build
 
-This repo doesn't build anything itself — every release artifact it eventually publishes is
-produced entirely by [NebulaOS-firmware](https://github.com/coreflake1/NebulaOS-firmware):
+This repo doesn't build anything itself — every release artifact eventually published here comes
+straight from [NebulaOS-firmware](https://github.com/coreflake1/NebulaOS-firmware):
 
 ```sh
 git clone https://github.com/coreflake1/NebulaOS-firmware.git
@@ -9,12 +9,11 @@ cd NebulaOS-firmware
 ./build.sh
 ```
 
-**Evidence: `LIVE_HARDWARE_VERIFIED`.** Prerequisites: Docker or Podman only — see
+You need Docker or Podman and not much else. See
 [NebulaOS-firmware's Build From Source page](https://github.com/coreflake1/NebulaOS-firmware/wiki/Build-From-Source)
-for the full stage-by-stage breakdown, output locations, and pin authority
-(`manifests/dependencies.conf`).
+for the full stage-by-stage breakdown and where everything ends up.
 
-Each release, once published under [Releases](https://github.com/coreflake1/NebulaOS/releases),
-documents the exact component revisions it was built from (`releases/RELEASE_TEMPLATE.md`), so it's
-always reproducible from the four source repos — see
-[Release Provenance](Release-Provenance) for how to verify that for a specific release.
+Once a release is published under [Releases](https://github.com/coreflake1/NebulaOS/releases), the
+notes document exactly which component revisions it was built from, so it's always traceable back
+to the four source repos — see [Release Provenance](Release-Provenance) for how to verify that for
+a specific release.

@@ -1,17 +1,17 @@
 # Repository map
 
-| Repo | Branch | Role |
+| Repo | Branch | What it is |
 |---|---|---|
-| **NebulaOS** (this repo) | `main` | End-user release/front-door repo — not a source tree |
-| [NebulaOS-firmware](https://github.com/coreflake1/NebulaOS-firmware) | `main` | Integration/build authority — canonical operational docs live here |
+| **NebulaOS** (this repo) | `main` | Releases and the front door — not a source tree |
+| [NebulaOS-firmware](https://github.com/coreflake1/NebulaOS-firmware) | `main` | Where the build actually happens, and where the canonical operational docs live |
 | [NebulaOS-kernel](https://github.com/coreflake1/NebulaOS-kernel) | `openke` | Linux 6.6 kernel fork |
 | [NebulaOS-klipper](https://github.com/coreflake1/NebulaOS-klipper) | `master` | Klipper runtime fork |
 | [NebulaOS-guppyscreen](https://github.com/coreflake1/NebulaOS-guppyscreen) | `main` | Touchscreen UI fork |
 
-Canonical, cross-project operational procedures (flashing, A/B slots, recovery, build) live in
-`NebulaOS-firmware`'s `docs/` and wiki — this repo and the other three link back rather than
-duplicating.
+Cross-project stuff — flashing, A/B slots, recovery, building — all lives in `NebulaOS-firmware`'s
+`docs/` and wiki. This repo and the other three link back to it instead of keeping their own
+copies.
 
-**Is OpenKE part of NebulaOS?** No. [OpenKE](https://github.com/coreflake1/guppyscreen) is a
-separate, independently-released project that shares an author and some engineering lineage with
-NebulaOS but is not part of it. Don't treat OpenKE's own documentation as describing NebulaOS.
+**Is this the same as OpenKE?** No. [OpenKE](https://github.com/coreflake1/guppyscreen) is a
+separate, independently-released project that shares an author and some history with NebulaOS, but
+isn't the same project. Don't treat OpenKE's own docs as describing NebulaOS.

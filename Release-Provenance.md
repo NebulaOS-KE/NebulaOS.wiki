@@ -1,18 +1,20 @@
 # Release provenance
 
-Two related but distinct questions, both answered canonically in `NebulaOS-firmware`:
+Two related but different questions, both answered in `NebulaOS-firmware`:
 
-- **"Which factory and which source produced this build?"** —
-  [Build Provenance](https://github.com/coreflake1/NebulaOS-firmware/wiki/Build-Provenance).
-  Every build writes `build-manifest.txt`, recording the exact commit of this repo's components,
-  the digest-pinned build image used, and hashes of every fetched/built artifact and the final
-  flashable images.
-- **"Is every third-party thing this build fetches (Mainsail, WiFi firmware, etc.) itself
-  reconstructable from its own upstream?"** —
-  [`NEBULAOS_RELEASE_ARTIFACT_PROVENANCE.md`](https://github.com/coreflake1/NebulaOS-firmware/blob/main/docs/NEBULAOS_RELEASE_ARTIFACT_PROVENANCE.md)
+- **"What actually produced this build?"** — [Build Provenance](https://github.com/coreflake1/NebulaOS-firmware/wiki/Build-Provenance).
+  Every build writes `build-manifest.txt`, recording the exact commit of every component, the build
+  image used, and hashes of every artifact including the final flashable images.
+- **"Can every third-party thing this build pulls in (Mainsail, WiFi firmware, etc.) be traced back
+  to its own upstream?"** — [`NEBULAOS_RELEASE_ARTIFACT_PROVENANCE.md`](https://github.com/coreflake1/NebulaOS-firmware/blob/main/docs/NEBULAOS_RELEASE_ARTIFACT_PROVENANCE.md)
   in `NebulaOS-firmware`.
 
-Once a release is published under [Releases](https://github.com/coreflake1/NebulaOS/releases), the
-release notes document the exact component revisions it was built from
-(`releases/RELEASE_TEMPLATE.md`), so its provenance can always be independently reconstructed from
-the four source repos.
+The first published release,
+[nightly-2026-08-15](https://github.com/coreflake1/NebulaOS/releases/tag/nightly-2026-08-15), is
+the exact build that went through the Final Closure hardware qualification — not a rebuild, the
+actual bytes that were flashed and tested. The release notes and its attached `build-manifest.txt`
+list every source commit and hash, so its provenance is fully traceable back to the four source
+repos.
+
+Once regular releases exist, each one's notes will document the exact component revisions it was
+built from the same way.
