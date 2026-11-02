@@ -1,30 +1,67 @@
-# NebulaOS
+# The NebulaOS manual
 
-This is the front door for the project — releases, provenance, and general docs live here. Branch:
-`main`. This isn't a source tree though — the actual code lives in
-[NebulaOS-firmware](https://github.com/coreflake1/NebulaOS-firmware) and its three component repos.
+NebulaOS is replacement software for the **Creality Ender-3 V3 KE** 3D printer. It replaces
+what Creality installed with a system built around Klipper, Moonraker, Mainsail and its own
+touchscreen app, NebulaScreen.
 
-**Related repos:**
-- [NebulaOS-firmware](https://github.com/coreflake1/NebulaOS-firmware) — where the build actually happens
-- [NebulaOS-kernel](https://github.com/coreflake1/NebulaOS-kernel) — Linux 6.6 fork, `openke` branch
-- [NebulaOS-klipper](https://github.com/coreflake1/NebulaOS-klipper) — Klipper runtime fork, `master` branch
-- [NebulaOS-guppyscreen](https://github.com/coreflake1/NebulaOS-guppyscreen) — touchscreen UI fork, `main` branch
+This manual is for the person using the printer. It assumes no Linux, no SSH, no Klipper and
+not much 3D printing experience. Where a technical word is unavoidable it is explained the
+first time it appears, and [Words you will see](Glossary) collects them all.
 
-No official consumer release exists yet, but the first hardware-qualified developer nightly is up —
-see [Release Provenance](Release-Provenance). This is developer/advanced-testing territory: SSH,
-root, raw partitions.
+## New here? Read these three, in order
 
----
+1. **[Safety first](Safety-First)** - what can go wrong, and the one mistake that can
+   permanently damage your printer's mainboard. Five minutes, before you install anything.
+2. **[Installing NebulaOS](Installing-NebulaOS)** - how to put NebulaOS on the printer, and
+   how to get back to what you had before.
+3. **[First-time setup](First-Time-Setup)** - Wi-Fi, finding the printer on your network,
+   and your first print.
 
-## Where to go from here
+## Already running NebulaOS?
 
-- [Architecture](Architecture) — how the five repos fit together
-- [Developer Build](Developer-Build) — how a release is actually produced
-- [Developer Installation](Developer-Installation) — putting a build on real hardware
-- [Update & Rollback](Update-and-Rollback) — component vs. whole-image updates, and the automatic safety net
-- [Recovery](Recovery) — what to do if something goes wrong
-- [Release Provenance](Release-Provenance) — verifying what a release actually is
-- [Repository Map](Repository-Map) — the five repos, in full
+| What you want | Where to go |
+|---|---|
+| Learn what a button on the screen does | [Screen reference](Screen-Reference) |
+| Get the first layer right | [Calibration guide](Calibration-Guide) |
+| Start, pause or cancel a print | [Printing](Printing) |
+| Load or change filament | [Filament](Filament) |
+| Watch the print from your phone | [Camera](Camera) |
+| Install a newer NebulaOS | [Updating NebulaOS](Updating-NebulaOS) |
+| See what this printer has printed | [Statistics](Screen-Reference#statistics-panel) |
+| Undo a setting, or start fresh | [Resetting](Resetting) |
+| Something is broken | [Troubleshooting](Troubleshooting) |
+| The printer will not start | [Recovery](Recovery) |
 
-These pages summarize and link back to `NebulaOS-firmware`'s tracked docs, which are the real
-source of truth — this wiki is for finding your way around, not a second copy.
+## What NebulaOS gives you
+
+- A touchscreen app on the printer's own 480x272 display, with print control, temperatures,
+  fans, LED, homing and jogging, a file browser that reads USB sticks, and a 3D bed mesh you
+  can rotate and zoom.
+- A **Calibration** menu that walks you through each calibration in the order a new printer
+  needs them, and remembers which ones you have done.
+- Live tuning while a print runs: speed, flow, Z offset and pressure advance.
+- **Mainsail** in your web browser, for uploading files and controlling the printer from a
+  computer or phone.
+- **Statistics** for the printer's whole life - including what it printed before NebulaOS was
+  installed, read from the system that was there before.
+- Power-loss recovery, so a print can continue after the power goes out.
+- Two system slots, so a bad update can be undone by starting the other one.
+- Camera support, including the settings of Creality's own Nebula Camera.
+
+## What NebulaOS does not do
+
+- It only supports the **Creality Ender-3 V3 KE**. See
+  [Supported hardware](Supported-Hardware).
+- It is not Creality's software and is not supported by Creality. Installing it is your
+  decision and your responsibility.
+- This manual describes **NebulaOS 1.0.0**, the first full release.
+
+## How to read this manual
+
+Every procedure page follows the same shape: what the guide is for, what you need, what to
+check before you start, numbered steps, what you should see, what to do if it goes wrong, and
+how to undo it. You should never have to guess what a step means or whether it worked.
+
+If a page tells you to do something and you cannot find the button it names, that is a bug in
+this manual. Please report it:
+[github.com/NebulaOS-KE/NebulaOS/issues](https://github.com/NebulaOS-KE/NebulaOS/issues).
