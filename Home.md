@@ -10,8 +10,8 @@ first time it appears, and [Words you will see](Glossary) collects them all.
 
 ## New here? Read these three, in order
 
-1. **[Safety first](Safety-First)** - what can go wrong, and the one mistake that can
-   permanently damage your printer's mainboard. Five minutes, before you install anything.
+1. **[Safety first](Safety-First)** - the hot and moving parts, and what is and is not
+   risky about switching systems. Five minutes, before you install anything.
 2. **[Installing NebulaOS](Installing-NebulaOS)** - how to put NebulaOS on the printer, and
    how to get back to what you had before.
 3. **[First-time setup](First-Time-Setup)** - Wi-Fi, finding the printer on your network,
@@ -33,6 +33,15 @@ first time it appears, and [Words you will see](Glossary) collects them all.
 | Undo a setting, or start fresh | [Resetting](Resetting) |
 | Something is broken | [Troubleshooting](Troubleshooting) |
 | The printer will not start | [Recovery](Recovery) |
+
+## More than a touchscreen replacement
+
+NebulaOS replaces the KE's original Linux system with a newer real-time kernel,
+hardware-specific drivers, official Klipper and its own system management tools. It includes
+memory and performance safeguards, independent application updates, and recovery mechanisms
+designed around the printer's hardware.
+
+Curious what happens behind the scenes? Read [Under the hood](Under-the-Hood).
 
 ## What NebulaOS gives you
 
