@@ -47,7 +47,7 @@ Being straight about this matters more than selling it:
   decision.
 - **You have to calibrate.** Your existing calibration does not carry over, and skipping it
   means chasing first-layer problems that an hour of calibration would have fixed.
-- **This is version 1.0.0**, the first full release. It is actively developed, so expect it to
+- **This is version 1.0.1.** It is actively developed, so expect it to
   keep changing.
 - **Only the Ender-3 V3 KE.** See [Supported hardware](Supported-Hardware).
 - **Some things need a computer.** Not many, and not for ordinary printing.
@@ -71,8 +71,6 @@ calibrating.
 **Probably not if** you need the printer working reliably tomorrow with no time to set it up,
 or you are not comfortable that going back involves a menu rather than a button.
 
-## Next
+## Next step
 
-- [Supported hardware](Supported-Hardware) - check your printer
-- [Safety first](Safety-First) - read before installing
-- [Installing NebulaOS](Installing-NebulaOS)
+[Supported hardware](Supported-Hardware) - check your printer, and what else you need.
