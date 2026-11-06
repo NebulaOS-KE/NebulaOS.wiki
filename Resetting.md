@@ -43,10 +43,10 @@ Every button asks first and says what it does:
 
 Your **G-code files** and the **other boot slot** survive a clean NebulaOS reset. Afterwards
 you reconnect to Wi-Fi on the screen and calibrate again -
-[Connecting to Wi-Fi](Connecting-To-WiFi), [Calibration guide](Calibration-Guide).
+[Connect to Wi-Fi](First-Time-Setup#connect-to-wi-fi), [First calibration](First-Calibration).
 
 The prints you made **under NebulaOS** are gone from
-[Statistics](Screen-Reference#statistics-panel), but the *Before NebulaOS* figures come back on
+[Statistics](Screen-Printer#statistics-panel), but the *Before NebulaOS* figures come back on
 their own: they are read again from files that live outside the NebulaOS folder.
 
 ![The clean reset confirmation](images/09-clean-reset-confirm.png)
@@ -79,7 +79,7 @@ back needs SSH, reinstalling with Creality's updater, or USB recovery. See
 [Going back](Going-Back) and [Recovery](Recovery).
 
 Switching into a stock slot is safe, power switch included: each system reinstalls the
-mainboard firmware it needs at boot. See [Safety first](Safety-First).
+mainboard firmware it needs at boot. See [Safety first](What-NebulaOS-Is#safety-first).
 
 ## Freeing up space
 
@@ -121,7 +121,7 @@ still holds the Creality system, that system will start as though factory reset 
 **Your print statistics are kept.** The cleanup deliberately leaves Creality's lifetime print
 counter and its print list in place, along with the old Moonraker database of an earlier OpenKE
 or helper-script install, so the *Before NebulaOS* figures on
-[Settings → Printer → Statistics](Screen-Reference#statistics-panel) stay right afterwards
+[Settings → Printer → Statistics](Screen-Printer#statistics-panel) stay right afterwards
 (firmware `3bd9675`, `cleanup.STATISTICS_KEEP`).
 
 **Keep these two straight.** *Free up space* tidies NebulaOS after itself. *Clean up Creality
@@ -161,5 +161,5 @@ separate buttons precisely so that going back to stock keeps working.
 ## Related
 
 - [Updating NebulaOS](Updating-NebulaOS)
-- [Going back to your old firmware](Going-Back)
+- [Going back to stock](Going-Back)
 - [Recovery](Recovery)
