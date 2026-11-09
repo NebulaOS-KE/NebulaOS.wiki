@@ -52,7 +52,7 @@ Being straight about the costs:
 - **It is not Creality's software and Creality will not support it.** Installing it is your
   decision.
 - **You have to calibrate.** Your existing calibration does not carry over.
-- **This is version 1.0.1.** It is actively developed, so expect it to keep changing.
+- **This is version 1.0.2.** It is actively developed, so expect it to keep changing.
 
 ## Check you have the right printer
 
@@ -119,10 +119,6 @@ or by going back. Three things to know:
   install page says exactly when.
 - **Your print files and settings survive** going back and forth. Only a full USB recovery, the
   last resort, erases them, and it says so first.
-
-*An earlier version of this manual said switching systems could permanently damage the printer.
-That was wrong: the mainboard's own loader is never written by a firmware install
-([Mainboard firmware](Mainboard-Firmware)).*
 
 ## Built on
 

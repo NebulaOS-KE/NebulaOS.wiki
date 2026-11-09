@@ -83,7 +83,9 @@ extra** (mm), **Unretract speed** (mm/s) — each with −/+ buttons, plus a **L
 (0.05/0.10/0.25) and a **Speed step (mm/s)** selector (1/5/10), and a single **Reset all** button.
 Changes apply **immediately** (live, via `SET_RETRACTION`) and are **runtime-only** — like the Limits
 panel, nothing here is saved to `printer.cfg`, so a Klipper restart reverts everything to your config
-file's values.
+file's values. If your slicer's start G-code passes the retraction values (see
+[Set up your slicer](Slicer-Setup#retraction-the-slicer-or-the-printer)), every new print starts from the
+slicer's values instead.
 
 ### Limits
 
@@ -133,7 +135,7 @@ actually works.
 
 ![The Bed Mesh panel with a real saved mesh](images/bedmesh.png)
 
-*The real screen app, showing a saved mesh measured on a printer running NebulaOS 1.0.0.*
+*The real screen app, showing a saved mesh measured on a printer running NebulaOS.*
 
 **Save Profile** asks for a name. At 480x272 the keyboard covers the name field, so what you type is not visible while you type it:
 
@@ -145,7 +147,7 @@ actually works.
 
 ![The 3D view of a real bed mesh](images/bedmesh-3d.png)
 
-*The real screen app, showing a mesh measured on a printer running NebulaOS 1.0.0. The "Z: ... to ..." label runs into the axis numbers at this size.*
+*The real screen app, showing a mesh measured on a printer running NebulaOS. The "Z: ... to ..." label runs into the axis numbers at this size.*
 
 - **Drag anywhere on the mesh** to rotate it — the angle readout in the top-left (`View: X=... Y=...
   Z=...`) updates live as you drag.

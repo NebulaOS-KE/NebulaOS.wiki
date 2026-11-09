@@ -39,16 +39,16 @@ on top of Creality's original firmware.
 **Why it matters:** the kernel, hardware drivers and applications can be maintained and improved
 together, rather than being limited by the original operating system.
 
-## Real-time scheduling — keeping important tasks on time
+## Scheduling — keeping important tasks on time
 
-NebulaOS uses a **PREEMPT_RT real-time Linux kernel**.
-
-A normal Linux kernel tries to share processing time fairly between running tasks. A real-time
-kernel allows time-sensitive work to interrupt less important work more predictably.
+NebulaOS uses a Linux 6.6 kernel with **preemption** (`CONFIG_PREEMPT`): a time-sensitive task can
+interrupt less important work instead of waiting for it to finish. This is standard preemption,
+the usual setup for a Klipper host.
 
 NebulaOS also gives priority to critical hardware communication and timing tasks over background
-activity. The printer's own MCU process runs at a real-time priority, above the threaded
-interrupt handlers; ordinary background work sits below both.
+activity. The link to the mainboard has the highest priority, the printer's Linux-side MCU
+process runs at a real-time priority just below it, and ordinary background work sits below
+both.
 
 For example, the printer might be running Klipper, showing a live camera feed, updating the
 touchscreen and talking over Wi-Fi at the same time.
@@ -58,11 +58,11 @@ Klipper reaches it through a second, Linux-side MCU process (`klipper_mcu`, Klip
 `MACH_LINUX` build, connected over a local socket) — which is why predictable scheduling matters
 during Input Shaper calibration in particular.
 
-**Why it matters:** more predictable host timing when several things happen at once. **The
-improvement over a conventional kernel has not been quantified.**
+**Why it matters:** the link to the mainboard and Klipper's Linux-side work stay ahead of the
+camera, the screen and Wi-Fi when several things happen at once.
 
 > **Does this make printing faster?** Not directly. The separate **GD32F303** microcontroller on
-> the mainboard still handles precise stepper timing. PREEMPT_RT improves scheduling on the
+> the mainboard still handles precise stepper timing. The kernel's scheduling only affects the
 > Linux side, not the accuracy of individual motor pulses.
 >
 > If you ever see the printer described as an `stm32f103xe`, that is not a mistake: the GD32F303
@@ -166,6 +166,19 @@ NebulaOS feeds the SoC's **hardware watchdog**, so a frozen printer resets itsel
 hanging until you pull the power. The chip's timeout is 60 seconds and it is fed every 10. The
 feeder deliberately runs at ordinary priority rather than a real-time one, so that it starves at
 exactly the moment ordinary software starves - which is when you want the reset to happen.
+
+A frozen system also explains itself. After 40 seconds without the watchdog being fed,
+the kernel writes down what both processor cores and the waiting programs were doing, keeps it in
+memory that survives the restart, and then restarts. A processor core that stops completely is
+noticed by the other one within about 20 seconds. See
+[After the printer restarted by itself](Report-A-Problem#after-the-printer-restarted-by-itself).
+
+The printer never sleeps either: the link to the Wi-Fi chip and the USB devices (the
+hub and the camera) stay awake when idle instead of powering down between uses. That costs a
+fraction of a watt and removes a set of wake-up paths that are hard to get right.
+
+*From `etc/udev/rules.d/60-nebulaos-no-sleep.rules` and `etc/sysctl.d/91-nebulaos-freeze.conf`,
+firmware `eec579c`, and kernel `95d0321e`.*
 
 The operating system itself is on a **read-only filesystem**. Your settings, calibration, G-code
 files and other personal data live separately, on writable storage, which is why replacing the

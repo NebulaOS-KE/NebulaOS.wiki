@@ -95,13 +95,13 @@ what to do, **one corner at a time**.
 
 ![Bed tramming, before it starts](images/p-bed-tram-start.png)
 
-*The real screen on a printer running NebulaOS 1.0.1. Bed tramming, before it starts.*
+*The real screen on a printer running NebulaOS. Bed tramming, before it starts.*
 
 **Start** asks first:
 
 ![The Start question: the printer will home and measure the four bed corners](images/p-bed-tram-start-confirm.png)
 
-*The real screen on a printer running NebulaOS 1.0.1.*
+*The real screen on a printer running NebulaOS.*
 
 **Your bed mount (asked once).**
 
@@ -289,7 +289,7 @@ and sets the NebulaOS adjustment to 0, so nothing is counted twice.
 
 ![The Bed Mesh page with a saved mesh](images/bedmesh.png)
 
-*The real screen app, showing a saved mesh measured on a printer running NebulaOS 1.0.0.*
+*The real screen app, showing a saved mesh measured on a printer running NebulaOS.*
 
 Klipper does not load a saved mesh by itself after a restart, so after Auto Calibration the page
 shows the saved one instead, with *Saved mesh 'default' - each print measures its own mesh at the
@@ -381,9 +381,8 @@ far too low would be unsafe, which is why only 1000-5000 g is accepted.
 
 **The accelerometer is the Creality one for this printer.** NebulaOS configures an ADXL345 on the
 KE's own SPI wiring - the same wiring the stock firmware uses - and drives it with **upstream
-Klipper's `[adxl345]` and `[resonance_tester]`**. The test runs to 80 Hz at 50 mm/s² per Hz,
-because this board produced *"Timer too close"* shutdowns near 80 Hz at a higher rate
-(`machine.cfg:56-75`, firmware `dc868e3`).
+Klipper's `[adxl345]` and `[resonance_tester]`**. The test runs to 90 Hz at 70 mm/s² per Hz,
+the same as Creality's stock firmware (`machine.cfg:62-74`, firmware 1.0.2).
 
 Everything happens on the page, with no popups:
 
